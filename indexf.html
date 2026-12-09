@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festival Académico DGETI 2026</title>
+
+<style>
+
+/* 1. ESTILOS GENERALES */
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f4f1ff, #ffffff, #e9e2ff);
+    color: #292344;
+}
+
+
+
+h1, h2, h3 {
+    color: #7138e8;
+}
+
+p {
+    line-height: 1.7;
+}
+
+/* 2. MENÚ DE NAVEGACIÓN FIJO */
+
+nav {
+    background: linear-gradient(90deg, #2684ff, #6f9fff, #00cbb5);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 3px 12px #00000020;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    display: block;
+    padding: 22px 25px;
+    color: #292344;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+    position: relative;
+}
+
+nav a:hover {
+    background-color: #ff55a5;
+    color: #49229a;
+    transform: translateY(-3px);
+}
+
+/* 3. TOOLTIP DEL MENÚ */
+
+nav a::after {
+    content: attr(data-info);
+    position: absolute;
+    bottom: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #7138e8;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+nav a:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 4. ESPACIO PARA EL MENÚ FIJO */
+
+main {
+    padding-top: 65px;
+}
+
+section,
+.portada {
+    scroll-margin-top: 85px;
+}
+
+/* 5. MARQUESINA */
+
+.marquesina {
+    margin-top: 64px;
+    padding: 12px 0;
+    background: linear-gradient(90deg, #ffe45e, #ff55a5, #00cbb5);
+    color: #292344;
+    font-weight: bold;
+    font-size: 17px;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+/* 6. PORTADA PRINCIPAL */
+
+.portada {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(120deg, #7138e8, #2684ff, #00cbb5);
+    animation: aparecer 1s ease;
+}
+
+.portada h1 {
+    font-size: 38px;
+}
+
+.portada p {
+    font-size: 18px;
+    max-width: 750px;
+    margin: 20px auto;
+}
+
+.boton {
+    display: inline-block;
+    background: linear-gradient(90deg, #7138e8, #2684ff);
+    color: white;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background: #ff55a5;
+    transform: scale(1.07);
+}
+
+/* 6. SECCIONES GENERALES */
+
+section {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+/* 7. INFORMACIÓN DEL FESTIVAL */
+
+.informacion {
+    background: linear-gradient(120deg, #f4f1ff, #ffffff);
+}
+
+.contenido {
+    max-width: 950px;
+    margin: auto;
+}
+
+.contenido p {
+    margin-bottom: 15px;
+}
+
+/* 8. TARJETAS DE INFORMACIÓN */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #00000015;
+    transition: 0.3s;
+    border-bottom: 5px solid #2684ff;
+}
+
+.tarjeta:nth-child(2) {
+    border-bottom-color: #ff55a5;
+}
+
+.tarjeta:nth-child(3) {
+    border-bottom-color: #ffe45e;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px #00000020;
+}
+
+.tarjeta h3 {
+    margin-bottom: 12px;
+}
+
+/* 9. DATOS CURIOSOS */
+
+.curiosidades {
+    background: linear-gradient(120deg, #e9e2ff, #f4f1ff);
+}
+
+.curiosidad {
+    background-color: white;
+    max-width: 850px;
+    padding: 20px;
+    margin: 15px auto;
+    border-radius: 12px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.curiosidad:hover {
+    transform: translateX(8px);
+    background-color: #fff6c9;
+}
+
+/* 10. ÁREAS ACADÉMICAS */
+
+.areas {
+    background: linear-gradient(120deg, #e9e2ff, #ffe1f0);
+}
+
+.lista-areas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    max-width: 950px;
+    margin: 30px auto;
+}
+
+.area {
+    background-color: white;
+    padding: 18px 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000010;
+    transition: 0.3s;
+}
+
+.area:hover {
+    background-color: #00cbb5;
+    transform: scale(1.05);
+}
+
+/* 11. VIDEO */
+
+.video {
+    background: linear-gradient(120deg, #d9d0ff, #e1f8f5);
+}
+
+.video video {
+    width: 80%;
+    max-width: 650px;
+    max-height: 365px;
+    height: auto;
+    border: 5px solid white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #00000020;
+    transition: 0.3s;
+}
+
+.video video:hover {
+    transform: scale(1.02);
+}
+
+/* 12. REPRODUCTOR DE AUDIO */
+
+.audio {
+    background: linear-gradient(120deg, #fff6c9, #e9e2ff);
+}
+
+.audio audio {
+    width: 300px;
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #00000015;
+}
+
+/* 13. GALERÍA */
+
+.galeria {
+    background: linear-gradient(120deg, #ffffff, #f4f1ff);
+}
+
+.imagenes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.imagenes figure {
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #00000020;
+    background: white;
+}
+
+.imagenes img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    display: block;
+    transition: 0.5s;
+}
+
+.imagenes figure:hover img {
+    transform: scale(1.08);
+}
+
+.imagenes figcaption {
+    padding: 12px;
+    color: #7138e8;
+    font-weight: bold;
+}
+
+/* 14. TOOLTIP DE LAS IMÁGENES */
+
+.imagenes figure::after {
+    content: attr(data-info);
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #7138e8e8;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.imagenes figure:hover::after {
+    opacity: 1;
+}
+
+/* 15. TRANSPARENCIA Y OPACIDAD */
+
+.muestras-opacidad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 25px auto;
+}
+
+.muestra-opacidad {
+    background: linear-gradient(135deg, #7138e8, #2684ff);
+    color: white;
+    padding: 25px 18px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #00000020;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.muestra-opacidad:hover {
+    transform: translateY(-7px);
+}
+
+.opacidad-100 { opacity: 1; }
+.opacidad-50 { opacity: 0.5; }
+.opacidad-20 { opacity: 0.2; }
+
+/* 16. PIE DE PÁGINA */
+
+footer {
+    background: linear-gradient(90deg, #2684ff, #2684ff);
+    color: #292344;
+    text-align: center;
+    padding: 25px;
+}
+
+/* 16. BOTÓN PARA SUBIR */
+
+.subir {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #7138e8, #7138e8);
+    color: white;
+    text-decoration: none;
+    padding: 13px 17px;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px #00000030;
+    transition: 0.3s;
+    z-index: 999;
+}
+
+.subir:hover {
+    background-color: #ff55a5;
+    transform: translateY(-5px);
+}
+
+/* 17. ANIMACIÓN */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 18. DISEÑO PARA CELULARES */
+
+@media (max-width: 700px) {
+
+    main {
+        padding-top: 110px;
+    }
+
+    nav a {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    .portada h1 {
+        font-size: 27px;
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .imagenes {
+        grid-template-columns: 1fr;
+    }
+
+    .video video {
+        width: 100%;
+        height: 230px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 19. MENÚ PRINCIPAL -->
+
+<header>
+<nav>
+<ul>
+    <li><a href="#inicio" data-info="Página principal">Inicio</a></li>
+    <li><a href="#informacion" data-info="Conoce el festival">Información</a></li>
+    <li><a href="#curiosidades" data-info="Descubre algo nuevo">Datos curiosos</a></li>
+    <li><a href="#areas" data-info="Conoce las áreas">Áreas académicas</a></li>
+    <li><a href="#video" data-info="Mira el video">Video</a></li>
+    <li><a href="#audio" data-info="Escucha el audio">Audio</a></li>
+    <li><a href="#galeria" data-info="Fotografías del evento">Galería</a></li>
+    <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfnV0oidAjhgq6_HBjpi1soF5rvnc0VM0uxK0GlxM-LJUebRg/viewform?usp=publish-editor" target="_blank" data-info="Evalúa nuestra página">Evaluar página</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- MARQUESINA -->
+
+<marquee class="marquesina" direction="left" scrollamount="6">
+    ¡BIENVENIDO AL XXV FESTIVAL ACADÉMICO DGETI 2026! • CONOCIMIENTO, TALENTO Y CREATIVIDAD •
+</marquee>
+
+<main>
+
+<!-- 20. PORTADA -->
+
+<div class="portada" id="inicio">
+
+    <h1>XXV Festival Académico DGETI 2026</h1>
+
+    <p>
+        ¡Bienvenido al Festival Académico!
+        Un espacio donde el conocimiento, la creatividad
+        y el talento estudiantil se convierten en protagonistas.
+    </p>
+
+    <a href="#informacion" class="boton">Conocer más</a>
+
+</div>
+
+<!-- 21. INFORMACIÓN GENERAL -->
+
+<section class="informacion" id="informacion">
+
+    <h2>¿Qué es el Festival Académico?</h2>
+
+    <div class="contenido">
+
+        <p>
+            El Festival Académico DGETI es un encuentro educativo
+            que reúne a estudiantes de diferentes planteles para
+            demostrar sus conocimientos, habilidades y competencias.
+        </p>
+
+        <p>
+            Durante este evento, los participantes representan
+            a sus instituciones en distintas disciplinas académicas,
+            poniendo a prueba su preparación, creatividad y capacidad
+            para resolver problemas.
+        </p>
+
+        <p>
+            Además, permite compartir experiencias, fomentar
+            el aprendizaje y fortalecer la convivencia entre
+            estudiantes de diferentes regiones.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- 22. TARJETAS DE INFORMACIÓN -->
+
+<section>
+
+    <h2>Conoce el festival</h2>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <h3>🎓 Educación</h3>
+            <p>
+                Promueve el aprendizaje y la aplicación
+                de conocimientos adquiridos en el aula.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>🏆 Competencia</h3>
+            <p>
+                Los estudiantes ponen a prueba sus
+                habilidades y demuestran su preparación académica.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>🤝 Convivencia</h3>
+            <p>
+                Permite conocer a estudiantes de otros
+                planteles y compartir experiencias.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 23. DATOS CURIOSOS -->
+
+<section class="curiosidades" id="curiosidades">
+
+    <h2>¿Sabías que...?</h2>
+
+    <div class="curiosidad">
+        💡 La DGETI significa Dirección General de Educación Tecnológica Industrial y de Servicios.
+    </div>
+
+    <div class="curiosidad">
+        📚 Los festivales académicos permiten relacionar los conocimientos teóricos con situaciones prácticas.
+    </div>
+
+    <div class="curiosidad">
+        🌎 La DGETI cuenta con planteles distribuidos en diferentes estados de la República Mexicana.
+    </div>
+
+    <div class="curiosidad">
+        🧠 Participar en actividades académicas ayuda a desarrollar el pensamiento crítico y la resolución de problemas.
+    </div>
+
+    <div class="curiosidad">
+        🏅 Las competencias académicas también fomentan el trabajo bajo presión, la disciplina y la responsabilidad.
+    </div>
+
+</section>
+
+<!-- TRANSPARENCIA Y OPACIDAD -->
+
+<section class="transparencia" id="transparencia">
+    <h2>Recomendaciones para aprovechar el Festival Académico</h2>
+    <p>Ejemplos del efecto de opacidad aplicado a diferentes elementos.</p>
+    <div class="muestras-opacidad">
+        <div class="muestra-opacidad opacidad-100">
+            <h3>Opacidad 100%</h3>
+            <p>Objetivo del festival<br>
+        Es un encuentro académico que busca <br>
+        fortalecer los conocimientos, habilidades<br>
+         y competencias de los estudiantes de <br>
+         educación tecnológica.</p>
+        </div>
+        <div class="muestra-opacidad opacidad-50">
+            <h3>Opacidad 50%</h3>
+            <p>Participación estudiantil<br>
+            Reúne a estudiantes de diferentes <br>
+            planteles de la DGETI para demostrar sus<br>
+             conocimientos en distintas disciplinas<br>
+              académicas.</p>
+        </div>
+        <div class="muestra-opacidad opacidad-20">
+            <h3>Opacidad 20%</h3>
+            <p>Importancia del evento<br>
+            Promueve el aprendizaje, el pensamiento<br>
+             crítico, la creatividad y el intercambio <br>
+             de experiencias entre estudiantes y docentes.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 24. ÁREAS ACADÉMICAS -->
+
+<section class="areas" id="areas">
+
+    <h2>Áreas del conocimiento</h2>
+
+    <p>
+        El aprendizaje abarca diferentes disciplinas
+        que permiten desarrollar habilidades y conocimientos.
+    </p>
+
+    <div class="lista-areas">
+
+        <div class="area">📐 Matemáticas</div>
+
+        <div class="area">🔬 Ciencias experimentales</div>
+
+        <div class="area">🌱 Ciencias naturales</div>
+
+        <div class="area">📖 Comunicación</div>
+
+        <div class="area">🌎 Ciencias sociales</div>
+
+    </div>
+
+</section>
+
+<!-- 25. VIDEO DEL FESTIVAL -->
+
+<section class="video" id="video">
+
+    <h2>Video del Festival Académico</h2>
+
+    <p>
+        Conoce más sobre el ambiente y las actividades
+        del Festival Académico.
+    </p>
+
+    <video controls preload="metadata" playsinline>
+        <source src="videof.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+    </video>
+
+</section>
+
+<!-- 26. REPRODUCTOR DE AUDIO ORIGINAL -->
+
+<section class="audio" id="audio">
+
+    <h2>Reproductor de audio</h2>
+
+    <p>
+        Escucha contenido multimedia desde nuestra página.
+    </p>
+
+    <audio controls preload="metadata">
+        <source src="audio.mp3" type="audio/mpeg">
+        Tu navegador no puede reproducir este audio.
+    </audio>
+
+</section>
+
+<!-- 27. GALERÍA DE FOTOGRAFÍAS -->
+
+<section class="galeria" id="galeria">
+
+    <h2>Galería de fotografías</h2>
+
+    <p>
+        Algunos momentos y recuerdos del Festival Académico DGETI 2026.
+    </p>
+
+    <div class="imagenes">
+
+        <figure data-info="Escenario del festival">
+            <img src="https://cetis031.edu.mx/galeria/festival_academico_2026_nacional/23.jpg"
+            alt="Escenario del Festival">
+            <figcaption>Escenario del Festival</figcaption>
+        </figure>
+
+        <figure data-info="Estudiantes participantes">
+            <img src="https://www.cbtis236.edu.mx/storage/posts/May2026/cbtis236-campeon-nacional-ingles-dgeti-2026.webp"
+            alt="Estudiantes participantes">
+            <figcaption>Estudiantes participantes</figcaption>
+        </figure>
+
+        <figure data-info="Delegación estudiantil">
+            <img src="https://www.cbtis15.edu.mx/img/contenido/E99qdyBU3VuPNF62l3dM15SY67Jy4f8YyMVwDJgx.jpg?fit=crop&fm=pjpg&h=433&q=80&w=770"
+            alt="Delegación estudiantil">
+            <figcaption>Delegación estudiantil</figcaption>
+        </figure>
+
+        <figure data-info="Ceremonia del festival">
+            <img src="https://cetis031.edu.mx/galeria/festival_academico_2026_nacional/9.jpg"
+            alt="Ceremonia del festival">
+            <figcaption>Ceremonia del festival</figcaption>
+        </figure>
+
+        <figure data-info="Participantes del festival">
+            <img src="https://cetis031.edu.mx/galeria/festival_academico_2026_nacional/21.jpg"
+            alt="Participantes">
+            <figcaption>Participantes</figcaption>
+        </figure>
+
+        <figure data-info="Actividades estudiantiles">
+            <img src="https://cetis031.edu.mx/galeria/festival_academico_2026_nacional/4.jpg"
+            alt="Actividades del festival">
+            <figcaption>Actividades del festival</figcaption>
+        </figure>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- 28. PIE DE PÁGINA -->
+
+<footer>
+
+    <h3>XXV Festival Académico DGETI 2026</h3>
+
+    <p>Conocimiento, talento y creatividad.</p>
+
+    <p>Educación que transforma el futuro.</p>
+
+</footer>
+
+<!-- 29. BOTÓN PARA REGRESAR AL INICIO -->
+
+<a href="#inicio" class="subir" title="Regresar al inicio">↑</a>
+
+</body>
+</html>
